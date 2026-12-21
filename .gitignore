@@ -1,0 +1,42 @@
+# Personal notes for Claude, never committed
+CLAUDE.local.md
+
+# Secrets and local settings
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.local.php
+settings.local.php
+.ddev/.env
+.ddev/config.local.yaml
+
+# Cloudflare Tunnel credentials and certificates
+*.pem
+cloudflared/*.json
+
+# Database dumps and exported content
+*.sql
+*.sql.gz
+*.mysql
+*.mysql.gz
+
+# Drupal: Composer-managed code and uploaded files
+drupal/vendor/
+drupal/web/core/
+drupal/web/modules/contrib/
+drupal/web/themes/contrib/
+drupal/web/profiles/contrib/
+drupal/web/libraries/
+drupal/web/sites/*/files/
+drupal/web/sites/*/private/
+drupal/private/
+
+# Astro and Wrangler
+node_modules/
+astro/dist/
+astro/.astro/
+.wrangler/
+
+# macOS
+.DS_Store
