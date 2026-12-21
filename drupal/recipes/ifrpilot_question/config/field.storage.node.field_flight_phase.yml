@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_flight_phase
+field_name: field_flight_phase
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: preflight
+      label: Preflight
+    -
+      value: departure
+      label: Departure
+    -
+      value: en_route
+      label: 'En route'
+    -
+      value: arrival
+      label: Arrival
+    -
+      value: approach
+      label: Approach
+    -
+      value: missed_approach
+      label: 'Missed approach'
+    -
+      value: emergency
+      label: Emergency
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

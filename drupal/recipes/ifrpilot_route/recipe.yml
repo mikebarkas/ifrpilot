@@ -1,0 +1,9 @@
+name: 'ifrpilot Practice route'
+description: 'Practice route content type (practice_route): a checkride scenario with airports, route string and altitude, preset weather, briefing prompts, ACS elements, chart cycle and the date it was checked.'
+type: 'Content type'
+recipes:
+  - ifrpilot_acs
+install:
+  - datetime
+  - node
+  - taxonomy

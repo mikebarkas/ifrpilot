@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_key_rule
+    - node.type.oral_question
+id: node.oral_question.field_key_rule
+field_name: field_key_rule
+entity_type: node
+bundle: oral_question
+label: 'Key number or rule'
+description: 'The number or rule to remember, in one line.'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

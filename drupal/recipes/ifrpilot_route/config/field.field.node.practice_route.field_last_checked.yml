@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_last_checked
+    - node.type.practice_route
+  module:
+    - datetime
+id: node.practice_route.field_last_checked
+field_name: field_last_checked
+entity_type: node
+bundle: practice_route
+label: 'Date checked'
+description: 'When the route, weather and chart cycle were last checked.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: datetime

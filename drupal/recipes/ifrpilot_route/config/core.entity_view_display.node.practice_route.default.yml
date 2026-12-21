@@ -1,0 +1,132 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.practice_route.field_acs_elements
+    - field.field.node.practice_route.field_alternate
+    - field.field.node.practice_route.field_altitude
+    - field.field.node.practice_route.field_briefing_prompts
+    - field.field.node.practice_route.field_chart_cycle
+    - field.field.node.practice_route.field_departure
+    - field.field.node.practice_route.field_destination
+    - field.field.node.practice_route.field_last_checked
+    - field.field.node.practice_route.field_metar
+    - field.field.node.practice_route.field_route
+    - field.field.node.practice_route.field_scenario
+    - field.field.node.practice_route.field_taf
+    - node.type.practice_route
+  module:
+    - datetime
+    - user
+id: node.practice_route.default
+targetEntityType: node
+bundle: practice_route
+mode: default
+content:
+  field_acs_elements:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {}
+    weight: 9
+    region: content
+  field_alternate:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_altitude:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_briefing_prompts:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_chart_cycle:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 10
+    region: content
+  field_departure:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 0
+    region: content
+  field_destination:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 1
+    region: content
+  field_last_checked:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {}
+    weight: 11
+    region: content
+  field_metar:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_route:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_scenario:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_taf:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 7
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 20
+    region: content
+hidden: {}

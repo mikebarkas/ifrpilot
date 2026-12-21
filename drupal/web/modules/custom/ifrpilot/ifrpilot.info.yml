@@ -1,0 +1,11 @@
+name: ifrpilot
+type: module
+description: 'Bundle classes for the ifrpilot content model.'
+package: ifrpilot
+core_version_requirement: ^12
+dependencies:
+  - drupal:datetime
+  - drupal:link
+  - drupal:node
+  - drupal:options
+  - drupal:taxonomy

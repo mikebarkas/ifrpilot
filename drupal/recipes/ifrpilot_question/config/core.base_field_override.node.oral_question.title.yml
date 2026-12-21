@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.oral_question
+id: node.oral_question.title
+field_name: title
+entity_type: node
+bundle: oral_question
+label: Question
+description: 'The question as an examiner asks it, for example "When do you need an IFR alternate?"'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

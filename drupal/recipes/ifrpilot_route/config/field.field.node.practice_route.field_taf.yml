@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_taf
+    - node.type.practice_route
+id: node.practice_route.field_taf
+field_name: field_taf
+entity_type: node
+bundle: practice_route
+label: 'Preset TAFs'
+description: 'Written for the scenario, not real weather. One report per value, starting with the station.'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

@@ -1,0 +1,109 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.oral_question.field_acs_elements
+    - field.field.node.oral_question.field_citations
+    - field.field.node.oral_question.field_common_mistake
+    - field.field.node.oral_question.field_flight_phase
+    - field.field.node.oral_question.field_key_rule
+    - field.field.node.oral_question.field_last_checked
+    - field.field.node.oral_question.field_short_answer
+    - node.type.oral_question
+  module:
+    - datetime
+    - link
+id: node.oral_question.default
+targetEntityType: node
+bundle: oral_question
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 22
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_acs_elements:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_citations:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: 'https://www.ecfr.gov/current/title-14/section-91.169'
+      placeholder_title: '14 CFR 91.169(c)'
+    third_party_settings: {}
+  field_common_mistake:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {}
+  field_flight_phase:
+    type: options_buttons
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_key_rule:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {}
+  field_last_checked:
+    type: datetime_default
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_short_answer:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    weight: 20
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {}
+  uid:
+    type: entity_reference_autocomplete
+    weight: 21
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+hidden:
+  path: true
+  promote: true
+  sticky: true

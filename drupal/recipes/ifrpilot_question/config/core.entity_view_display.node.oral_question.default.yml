@@ -1,0 +1,86 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.oral_question.field_acs_elements
+    - field.field.node.oral_question.field_citations
+    - field.field.node.oral_question.field_common_mistake
+    - field.field.node.oral_question.field_flight_phase
+    - field.field.node.oral_question.field_key_rule
+    - field.field.node.oral_question.field_last_checked
+    - field.field.node.oral_question.field_short_answer
+    - node.type.oral_question
+  module:
+    - datetime
+    - link
+    - options
+    - user
+id: node.oral_question.default
+targetEntityType: node
+bundle: oral_question
+mode: default
+content:
+  field_acs_elements:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_citations:
+    type: link
+    label: above
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: nofollow
+      target: _blank
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_common_mistake:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_flight_phase:
+    type: list_default
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_key_rule:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {}
+    weight: 1
+    region: content
+  field_last_checked:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_short_answer:
+    type: basic_string
+    label: hidden
+    settings: {}
+    third_party_settings: {}
+    weight: 0
+    region: content
+  links:
+    settings: {}
+    third_party_settings: {}
+    weight: 10
+    region: content
+hidden: {}

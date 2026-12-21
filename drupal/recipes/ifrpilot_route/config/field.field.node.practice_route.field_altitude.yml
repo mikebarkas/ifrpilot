@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_altitude
+    - node.type.practice_route
+id: node.practice_route.field_altitude
+field_name: field_altitude
+entity_type: node
+bundle: practice_route
+label: Altitude
+description: 'Planned cruise altitude in feet MSL.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings:
+  min: 1000
+  max: 17999
+  prefix: ''
+  suffix: ' ft'
+field_type: integer

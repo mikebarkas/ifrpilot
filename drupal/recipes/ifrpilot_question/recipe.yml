@@ -1,0 +1,12 @@
+name: 'ifrpilot Question'
+description: 'Question content type (oral_question): one checkride question with a short answer, the key number or rule, the common mistake, citations, ACS elements, flight phase and the date it was last checked.'
+type: 'Content type'
+recipes:
+  - ifrpilot_acs
+install:
+  - datetime
+  - ifrpilot
+  - link
+  - node
+  - options
+  - taxonomy

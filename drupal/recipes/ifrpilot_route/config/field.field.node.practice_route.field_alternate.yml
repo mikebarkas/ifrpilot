@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_alternate
+    - node.type.practice_route
+id: node.practice_route.field_alternate
+field_name: field_alternate
+entity_type: node
+bundle: practice_route
+label: Alternate
+description: 'Airport identifier, if the scenario names one. Leave empty when choosing the alternate is part of the briefing.'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string
