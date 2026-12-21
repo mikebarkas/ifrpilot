@@ -1,0 +1,22 @@
+uuid: f982bae7-b960-46fd-b2f7-73fef1b3f605
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: '-pKgTl8bv4DVs_lOy3cPu_0h56LAx_ZHEY7yHM5WQsU'
+id: node.field_altitude
+field_name: field_altitude
+entity_type: node
+type: integer
+settings:
+  unsigned: true
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

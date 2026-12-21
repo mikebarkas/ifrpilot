@@ -1,0 +1,21 @@
+uuid: 02854efa-23b4-442a-9272-4412c6eb8231
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_scenario
+    - node.type.practice_route
+_core:
+  default_config_hash: gxqmTFhNJIu1E37j4ZMEoh1vi9FurF8__LpgJC-czlg
+id: node.practice_route.field_scenario
+field_name: field_scenario
+entity_type: node
+bundle: practice_route
+label: Scenario
+description: 'Who is flying, why, when, and the aircraft and equipment.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

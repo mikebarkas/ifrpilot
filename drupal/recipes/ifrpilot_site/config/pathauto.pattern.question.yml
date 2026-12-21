@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.oral_question
+  module:
+    - node
+id: question
+label: Question
+type: 'canonical_entities:node'
+pattern: '/questions/[node:title]'
+selection_criteria:
+  da9bc44a-eda5-4ed6-8c58-d9e1c2619275:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      oral_question: oral_question
+selection_logic: and
+weight: 0
+relationships: {}

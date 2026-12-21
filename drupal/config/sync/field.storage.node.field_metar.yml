@@ -1,0 +1,21 @@
+uuid: 8e650eed-457a-4db1-9299-03861c3f27d5
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 8NamkTRH286xyyf0U4PFLasc9WlXx5FEBhCCzcW79KU
+id: node.field_metar
+field_name: field_metar
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

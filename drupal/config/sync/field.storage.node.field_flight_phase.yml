@@ -1,0 +1,44 @@
+uuid: d9b60126-97bb-4bcc-ac9d-12290537d29e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: 9AIvGkzwSnvgK3Ok0L77_00Z3TGoWdeI5nL3LHUhVsc
+id: node.field_flight_phase
+field_name: field_flight_phase
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: preflight
+      label: Preflight
+    -
+      value: departure
+      label: Departure
+    -
+      value: en_route
+      label: 'En route'
+    -
+      value: arrival
+      label: Arrival
+    -
+      value: approach
+      label: Approach
+    -
+      value: missed_approach
+      label: 'Missed approach'
+    -
+      value: emergency
+      label: Emergency
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

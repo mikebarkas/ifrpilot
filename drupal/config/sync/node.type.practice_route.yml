@@ -1,0 +1,13 @@
+uuid: eb9031b1-8971-4e30-8ead-e117ededff6f
+langcode: en
+status: true
+dependencies: {}
+_core:
+  default_config_hash: 6GZ7jhqJuZxJMjR7ixiRSFSschpMj4EDw3zVpP3KAJA
+name: 'Practice route'
+type: practice_route
+description: 'A checkride practice scenario: route, briefing, preset weather and the ACS elements it exercises.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

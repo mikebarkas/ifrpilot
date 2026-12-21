@@ -1,0 +1,25 @@
+uuid: 967a5e52-022d-403f-a2d9-3b88e5523151
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_altitude
+    - node.type.practice_route
+_core:
+  default_config_hash: _rBO8sTZf-eMYk8U7BxCLYw5hts9g8RNM8Ejfey7sLA
+id: node.practice_route.field_altitude
+field_name: field_altitude
+entity_type: node
+bundle: practice_route
+label: Altitude
+description: 'Planned cruise altitude in feet MSL.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings:
+  min: 1000
+  max: 17999
+  prefix: ''
+  suffix: ' ft'
+field_type: integer

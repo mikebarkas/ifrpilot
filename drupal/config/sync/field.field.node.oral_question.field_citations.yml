@@ -1,0 +1,25 @@
+uuid: db1f790f-3d8b-4ca0-b981-4ac634faeaad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_citations
+    - node.type.oral_question
+  module:
+    - link
+_core:
+  default_config_hash: AmCDZ1HCxCZ-NbLUT54orDIxCwTxGeyhUvq47NOQagA
+id: node.oral_question.field_citations
+field_name: field_citations
+entity_type: node
+bundle: oral_question
+label: Citations
+description: 'Link text: document and paragraph, such as 14 CFR 91.169(c) or AIM 5-4-5. URL: the official text on eCFR or faa.gov.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 16
+field_type: link
