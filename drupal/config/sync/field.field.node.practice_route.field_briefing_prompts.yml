@@ -1,0 +1,21 @@
+uuid: 41ab69ee-1e0a-4e6d-b615-1f59d358cd65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_briefing_prompts
+    - node.type.practice_route
+_core:
+  default_config_hash: ZLM5eQcDXEp5y6oibLzBPKcVTVJYMG6m_uNmSoQca9k
+id: node.practice_route.field_briefing_prompts
+field_name: field_briefing_prompts
+entity_type: node
+bundle: practice_route
+label: 'Briefing prompts'
+description: 'Open questions for the briefing, such as "Is an alternate required?"'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

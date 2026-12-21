@@ -1,0 +1,21 @@
+uuid: 7c96151e-d31e-4816-8fd2-6d0a26d2188a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: _1X_M3b9v_fIJK38Lc5oeFw5FD2Wr3f5KJhbmFJ3WAo
+id: node.field_taf
+field_name: field_taf
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

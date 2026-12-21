@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.practice_route
+  module:
+    - node
+id: practice_route
+label: 'Practice route'
+type: 'canonical_entities:node'
+pattern: '/routes/[node:field_departure]-to-[node:field_destination]'
+selection_criteria:
+  2e8c68a5-a658-4ee9-ac63-f76f32dedb0c:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      practice_route: practice_route
+selection_logic: and
+weight: 1
+relationships: {}

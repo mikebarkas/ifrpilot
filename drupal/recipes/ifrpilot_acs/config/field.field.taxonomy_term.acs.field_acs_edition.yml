@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_acs_edition
+    - taxonomy.vocabulary.acs
+  module:
+    - options
+id: taxonomy_term.acs.field_acs_edition
+field_name: field_acs_edition
+entity_type: taxonomy_term
+bundle: acs
+label: 'ACS edition'
+description: 'The ACS edition this area, task or element belongs to.'
+required: true
+translatable: false
+default_value:
+  -
+    value: FAA-S-ACS-8C
+default_value_callback: ''
+settings: {}
+field_type: list_string

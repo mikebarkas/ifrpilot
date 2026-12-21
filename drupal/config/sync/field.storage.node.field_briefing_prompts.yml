@@ -1,0 +1,23 @@
+uuid: e35aed9c-361f-4012-abd4-d7f45b4492e1
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: XZXyZhDXCk5BLzoeWGqedzPeFXQBFfuP-g9uzO3v1Lw
+id: node.field_briefing_prompts
+field_name: field_briefing_prompts
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

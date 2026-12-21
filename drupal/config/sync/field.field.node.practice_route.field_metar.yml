@@ -1,0 +1,21 @@
+uuid: 43272047-fb7e-4f02-9c52-431e47b4d65f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_metar
+    - node.type.practice_route
+_core:
+  default_config_hash: uO1qysULTZP5DeKxaWbLuBB68usPUOYFGiwg4Wimw08
+id: node.practice_route.field_metar
+field_name: field_metar
+entity_type: node
+bundle: practice_route
+label: 'Preset METARs'
+description: 'Written for the scenario, not real weather. One report per value, starting with the station.'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

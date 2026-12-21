@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: ACS
+vid: acs
+description: 'Instrument Rating – Airplane ACS: areas, tasks and elements (area → task → element).'
+weight: 0
+new_revision: false

@@ -1,0 +1,21 @@
+uuid: c6134adc-2827-409a-b28e-9b492d09b28e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: XMimkue1IEOLnmALFVLBE8DgDk6z871dM4wNTjSwi9k
+id: node.field_common_mistake
+field_name: field_common_mistake
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

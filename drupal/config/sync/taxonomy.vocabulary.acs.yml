@@ -1,0 +1,11 @@
+uuid: 74c63b2c-3e61-44ff-9dad-7c79f228710e
+langcode: en
+status: true
+dependencies: {}
+_core:
+  default_config_hash: '-vRtR8LxtITDTFDd1TrmZIYRYJLkHffYUwiFWNWlUYE'
+name: ACS
+vid: acs
+description: 'Instrument Rating – Airplane ACS: areas, tasks and elements (area → task → element).'
+weight: 0
+new_revision: false

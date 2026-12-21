@@ -1,0 +1,23 @@
+uuid: 8f29d221-2f54-4017-9e8f-7b3f6868f7fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_last_checked
+    - node.type.oral_question
+  module:
+    - datetime
+_core:
+  default_config_hash: Ixn63bh9uhl4CNpQUQzXg2iOnTjeffY4PN49_e51ErA
+id: node.oral_question.field_last_checked
+field_name: field_last_checked
+entity_type: node
+bundle: oral_question
+label: 'Last checked'
+description: 'When the answer was last checked against the cited sources.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: datetime

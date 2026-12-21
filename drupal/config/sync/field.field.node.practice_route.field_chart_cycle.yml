@@ -1,0 +1,21 @@
+uuid: d9cde98b-8723-440e-80f8-565905043b94
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_chart_cycle
+    - node.type.practice_route
+_core:
+  default_config_hash: bOHT3eq9arjPTCS898TtSrrl4XF8YGIUKcn1qCBs1D4
+id: node.practice_route.field_chart_cycle
+field_name: field_chart_cycle
+entity_type: node
+bundle: practice_route
+label: 'Chart cycle'
+description: 'The chart cycle the route string was checked against.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,22 @@
+uuid: d97bd993-8494-4464-bbea-34c62a6cbdd7
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: 4yygUbSCCAGTGK2N0Ckneev-DuJIrGkaGo9rXq2qw1Y
+id: node.field_acs_elements
+field_name: field_acs_elements
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

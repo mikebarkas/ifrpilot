@@ -1,0 +1,155 @@
+uuid: fbd3b01b-f6d1-485e-aed5-445a49f63191
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.practice_route.field_acs_elements
+    - field.field.node.practice_route.field_alternate
+    - field.field.node.practice_route.field_altitude
+    - field.field.node.practice_route.field_briefing_prompts
+    - field.field.node.practice_route.field_chart_cycle
+    - field.field.node.practice_route.field_departure
+    - field.field.node.practice_route.field_destination
+    - field.field.node.practice_route.field_last_checked
+    - field.field.node.practice_route.field_metar
+    - field.field.node.practice_route.field_route
+    - field.field.node.practice_route.field_scenario
+    - field.field.node.practice_route.field_taf
+    - node.type.practice_route
+  module:
+    - datetime
+id: node.practice_route.default
+targetEntityType: node
+bundle: practice_route
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 22
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_acs_elements:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_alternate:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 6
+      placeholder: ''
+    third_party_settings: {}
+  field_altitude:
+    type: number
+    weight: 5
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {}
+  field_briefing_prompts:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {}
+  field_chart_cycle:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 20
+      placeholder: ''
+    third_party_settings: {}
+  field_departure:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 6
+      placeholder: ''
+    third_party_settings: {}
+  field_destination:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 6
+      placeholder: ''
+    third_party_settings: {}
+  field_last_checked:
+    type: datetime_default
+    weight: 12
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_metar:
+    type: string_textarea
+    weight: 7
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {}
+  field_route:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {}
+  field_scenario:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 6
+      placeholder: ''
+    third_party_settings: {}
+  field_taf:
+    type: string_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    weight: 20
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 40
+      placeholder: ''
+    third_party_settings: {}
+  uid:
+    type: entity_reference_autocomplete
+    weight: 21
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+hidden:
+  path: true
+  promote: true
+  sticky: true

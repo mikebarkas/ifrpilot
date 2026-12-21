@@ -1,0 +1,21 @@
+uuid: 5713da9d-835f-4191-ada0-869cab856c1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_common_mistake
+    - node.type.oral_question
+_core:
+  default_config_hash: xSC-CNpKjD9_Vz-7zROh1wh-8GOwzQs6BQfjvvNZ6BQ
+id: node.oral_question.field_common_mistake
+field_name: field_common_mistake
+entity_type: node
+bundle: oral_question
+label: 'Common mistake'
+description: 'The mistake students commonly make with this question.'
+required: false
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

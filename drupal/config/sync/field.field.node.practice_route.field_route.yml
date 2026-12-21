@@ -1,0 +1,21 @@
+uuid: 1e09382f-72b3-4932-8d0d-61e271002d6d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_route
+    - node.type.practice_route
+_core:
+  default_config_hash: 3flsrfxjO7XE6c58VWOUYi1Y6HI7vGkGNUD68JiI1kA
+id: node.practice_route.field_route
+field_name: field_route
+entity_type: node
+bundle: practice_route
+label: 'Route string'
+description: 'From current charts, never generated or guessed. Check against the chart cycle below.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 41f8542e-a714-4a77-8ec9-c97af4b79b70
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+_core:
+  default_config_hash: nt7GOr2E0bT3dqI0jVOQa6svaeKvjz3nTkBhOylP2fI
+id: node.field_citations
+field_name: field_citations
+entity_type: node
+type: link
+settings: {}
+module: link
+locked: false
+cardinality: -1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false
