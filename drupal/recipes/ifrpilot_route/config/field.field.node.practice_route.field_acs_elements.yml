@@ -4,7 +4,6 @@ dependencies:
   config:
     - field.storage.node.field_acs_elements
     - node.type.practice_route
-    - taxonomy.vocabulary.acs
 id: node.practice_route.field_acs_elements
 field_name: field_acs_elements
 entity_type: node
@@ -16,13 +15,10 @@ translatable: false
 default_value: {}
 default_value_callback: ''
 settings:
-  handler: 'default:taxonomy_term'
+  handler: views
   handler_settings:
-    target_bundles:
-      acs: acs
-    sort:
-      field: name
-      direction: asc
-    auto_create: false
-    auto_create_bundle: ''
+    view:
+      view_name: acs_reference
+      display_name: entity_reference_1
+      arguments: {}
 field_type: entity_reference
