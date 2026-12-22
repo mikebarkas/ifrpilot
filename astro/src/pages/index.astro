@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import ChartArt from '../components/ChartArt.astro';
+import { ACS_EDITION, areaAnchor, getAcsTerms, getQuestions } from '../lib/drupal';
+import { breadcrumbJsonLd, mainCitation } from '../lib/seo';
+
+const questions = await getQuestions();
+const areas = [...(await getAcsTerms()).values()].filter((t) => t.level === 'area');
+const title = 'Instrument Checkride Review: Questions and Practice Routes';
+const description = 'Checkride questions for the instrument rating, asked the way an examiner asks them, with short answers that cite 14 CFR and the AIM. Organized by the Instrument Rating ACS.';
+---
+
+<Base title={title} description={description} jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }])]}>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <p class="eyebrow">Instrument rating · {ACS_EDITION}</p>
+        <h1>Instrument checkride review</h1>
+        <p class="lead">{description}</p>
+        <div class="actions">
+          <a class="button" href="/acs">Browse by ACS task</a>
+          {questions[0] && <a class="button secondary" href={questions[0].path}>Start with a question</a>}
+        </div>
+      </div>
+      <div class="hero-art">
+        <ChartArt />
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="areas">
+    <div class="section-head">
+      <h2 id="areas">Browse by ACS area</h2>
+      <a href="/acs">All areas and tasks</a>
+    </div>
+    <ul class="card-grid">
+      {areas.map((area) => (
+        <li>
+          <a class="card" href={`/acs#${areaAnchor(area)}`}>
+            <span class="code">{area.code}</span>
+            {area.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="questions">
+    <h2 id="questions">Checkride questions</h2>
+    <ul class="question-list">
+      {questions.map((q) => (
+        <li>
+          <a href={q.path}>
+            <span class="q">{q.question}</span>
+            {mainCitation(q) && <span class="cite">{mainCitation(q)}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ACS_EDITION, areaAnchor, getAcsTerms, getQuestions, taskOf } from '../../lib/drupal';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const terms = await getAcsTerms();
+const questions = await getQuestions();
+
+// Count questions per task.
+const counts = new Map<string, number>();
+for (const q of questions) {
+  const tasks = new Set(q.acsElements.map((e) => taskOf(e, terms)?.id).filter(Boolean));
+  for (const id of tasks) counts.set(id as string, (counts.get(id as string) ?? 0) + 1);
+}
+
+const all = [...terms.values()];
+const areas = all.filter((t) => t.level === 'area');
+const tasksOf = (areaId: string) => all.filter((t) => t.level === 'task' && t.parentId === areaId);
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'ACS', path: '/acs' }];
+const title = `Instrument Rating ACS (${ACS_EDITION}): All Areas and Tasks`;
+const description = `All areas of operation and tasks in the Instrument Rating – Airplane ACS (${ACS_EDITION}), with checkride questions for each task.`;
+---
+
+<Base title={title} description={description} jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <div class="container">
+    <header class="page-head">
+      <h1>Instrument Rating ACS ({ACS_EDITION})</h1>
+      <p class="lead">{description}</p>
+    </header>
+
+    {areas.map((area) => (
+      <section class="acs-area" id={areaAnchor(area)}>
+        <h2><code>{area.code}</code> {area.name}</h2>
+        <ul class="task-list">
+          {tasksOf(area.id).map((task) => {
+            const count = counts.get(task.id) ?? 0;
+            return (
+              <li>
+                <code>{task.code}</code>
+                {count > 0 && task.path ? <a href={task.path}>{task.name}</a> : <span class="no-questions">{task.name}</span>}
+                {count > 0 && <span class="count">{count} {count === 1 ? 'question' : 'questions'}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

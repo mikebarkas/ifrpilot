@@ -1,0 +1,40 @@
+# ifrpilot site (Astro)
+
+The public site, built as static pages from Drupal's JSON:API.
+
+## Build locally (inside DDEV)
+
+```sh
+ddev exec -d /var/www/html/astro npm install
+ddev exec -d /var/www/html/astro npm run build
+```
+
+The build reads the Drupal site from `DRUPAL_BASE_URL`; inside DDEV it falls back to the project URL (`DDEV_PRIMARY_URL`). Only published content is read. The pages are written to `dist/`.
+
+## Preview
+
+```sh
+ddev exec -d /var/www/html/astro npm run preview
+```
+
+Then open <https://ifrpilot.ddev.site:4321> (port 4321 is exposed in `.ddev/config.yaml`). Stop it with Ctrl+C. Rebuild to see content changes from Drupal.
+
+## Icons and share image
+
+The favicon, app icons and Open Graph image in `public/` are made by a script, from the icon mark in the script, the chart drawing in `src/components/ChartArt.astro` and the logo:
+
+```sh
+ddev exec -d /var/www/html/astro npm run images
+```
+
+Commit the files it writes.
+
+## Images, fonts and their sources
+
+| What | Source | License |
+| --- | --- | --- |
+| Logo (`src/assets/logo*.png`) and the icon mark | Made for this site | Site owner's own |
+| Chart and compass drawings (`src/components/*Art.astro`), icons, `og.png` | Drawn in SVG for this site; fix and airway names are invented, not chart data | Same as the repository |
+| Inter, Barlow Condensed, IBM Plex Mono | Fontsource packages (self-hosted) | SIL Open Font License 1.1 |
+
+Study material only, not for flight.

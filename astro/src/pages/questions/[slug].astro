@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CompassArt from '../../components/CompassArt.astro';
+import { formatDate, getAcsTerms, getQuestions, taskOf, type Question } from '../../lib/drupal';
+import { breadcrumbJsonLd, questionJsonLd, questionTitle, type Crumb } from '../../lib/seo';
+
+// One page per published question, at the question's path from Drupal.
+export async function getStaticPaths() {
+  const questions = await getQuestions();
+  return questions
+    .filter((q) => q.path?.startsWith('/questions/'))
+    .map((question) => ({ params: { slug: question.path.replace('/questions/', '') }, props: { question } }));
+}
+
+interface Props {
+  question: Question;
+}
+
+const { question } = Astro.props;
+const terms = await getAcsTerms();
+
+const PHASES: Record<string, string> = {
+  preflight: 'Preflight', departure: 'Departure', en_route: 'En route', arrival: 'Arrival',
+  approach: 'Approach', missed_approach: 'Missed approach', emergency: 'Emergency',
+};
+
+// Breadcrumb through the task of the first ACS element.
+const task = question.acsElements.map((e) => taskOf(e, terms)).find((t) => t?.path);
+const crumbs: Crumb[] = [{ name: 'Home', path: '/' }, { name: 'ACS', path: '/acs' }];
+if (task?.path) crumbs.push({ name: `${task.code} ${task.name}`, path: task.path });
+crumbs.push({ name: question.question, path: question.path });
+---
+
+<Base title={questionTitle(question)} description={question.shortAnswer} jsonLd={[breadcrumbJsonLd(crumbs), questionJsonLd(question)]} ogType="article">
+  <Breadcrumb crumbs={crumbs} />
+  <div class="container question-layout">
+    <article class="question-main">
+      <h1>{question.question}</h1>
+      <p class="short-answer">{question.shortAnswer}</p>
+
+      {(question.keyRule || question.commonMistake) && (
+        <div class="panels">
+          {question.keyRule && (
+            <section class="panel key">
+              <h2>Key number or rule</h2>
+              <p>{question.keyRule}</p>
+            </section>
+          )}
+          {question.commonMistake && (
+            <section class="panel mistake">
+              <h2>Common mistake</h2>
+              <p>{question.commonMistake}</p>
+            </section>
+          )}
+        </div>
+      )}
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          {question.citations.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}
+        </ul>
+      </section>
+    </article>
+
+    <aside class="question-side">
+      <dl class="facts">
+        {question.acsElements.length > 0 && (
+          <div>
+            <dt>ACS elements</dt>
+            <dd>
+              <ul class="tags">
+                {question.acsElements.map((e) => <li class="tag" title={e.description || e.name}>{e.code}</li>)}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {question.flightPhases.length > 0 && (
+          <div>
+            <dt>Flight phase</dt>
+            <dd>{question.flightPhases.map((p) => PHASES[p] ?? p).join(', ')}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Last checked</dt>
+          <dd><time datetime={question.lastChecked}>{formatDate(question.lastChecked)}</time></dd>
+        </div>
+      </dl>
+      <div class="side-art"><CompassArt /></div>
+    </aside>
+  </div>
+</Base>
