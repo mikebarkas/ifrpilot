@@ -106,6 +106,13 @@ export function taskOf(term: AcsTerm, terms: Map<string, AcsTerm>): AcsTerm | nu
   return current ?? null;
 }
 
+/**
+ * The anchor of an ACS area on the ACS overview page: IR.VI becomes ir-vi.
+ */
+export function areaAnchor(area: AcsTerm): string {
+  return area.code.toLowerCase().replace(/\./g, '-');
+}
+
 let questionCache: Promise<Question[]> | undefined;
 
 /**

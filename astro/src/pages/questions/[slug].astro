@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import CompassArt from '../../components/CompassArt.astro';
 import { formatDate, getAcsTerms, getQuestions, taskOf, type Question } from '../../lib/drupal';
 import { breadcrumbJsonLd, questionJsonLd, questionTitle, type Crumb } from '../../lib/seo';
 
@@ -31,39 +32,62 @@ if (task?.path) crumbs.push({ name: `${task.code} ${task.name}`, path: task.path
 crumbs.push({ name: question.question, path: question.path });
 ---
 
-<Base title={questionTitle(question)} description={question.shortAnswer} jsonLd={[breadcrumbJsonLd(crumbs), questionJsonLd(question)]}>
+<Base title={questionTitle(question)} description={question.shortAnswer} jsonLd={[breadcrumbJsonLd(crumbs), questionJsonLd(question)]} ogType="article">
   <Breadcrumb crumbs={crumbs} />
-  <article>
-    <h1>{question.question}</h1>
-    <p class="short-answer">{question.shortAnswer}</p>
+  <div class="container question-layout">
+    <article class="question-main">
+      <h1>{question.question}</h1>
+      <p class="short-answer">{question.shortAnswer}</p>
 
-    {question.keyRule && (
-      <section>
-        <h2>Key number or rule</h2>
-        <p>{question.keyRule}</p>
+      {(question.keyRule || question.commonMistake) && (
+        <div class="panels">
+          {question.keyRule && (
+            <section class="panel key">
+              <h2>Key number or rule</h2>
+              <p>{question.keyRule}</p>
+            </section>
+          )}
+          {question.commonMistake && (
+            <section class="panel mistake">
+              <h2>Common mistake</h2>
+              <p>{question.commonMistake}</p>
+            </section>
+          )}
+        </div>
+      )}
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          {question.citations.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}
+        </ul>
       </section>
-    )}
+    </article>
 
-    {question.commonMistake && (
-      <section>
-        <h2>Common mistake</h2>
-        <p>{question.commonMistake}</p>
-      </section>
-    )}
-
-    <section>
-      <h2>Sources</h2>
-      <ul>
-        {question.citations.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}
-      </ul>
-    </section>
-
-    <section class="meta">
-      <p>
-        ACS: {question.acsElements.map((e, i) => <><code title={e.description || e.name}>{e.code}</code>{i < question.acsElements.length - 1 ? ', ' : ''}</>)}
-        {question.flightPhases.length > 0 && <> · Flight phase: {question.flightPhases.map((p) => PHASES[p] ?? p).join(', ')}</>}
-      </p>
-      <p>Last checked: <time datetime={question.lastChecked}>{formatDate(question.lastChecked)}</time></p>
-    </section>
-  </article>
+    <aside class="question-side">
+      <dl class="facts">
+        {question.acsElements.length > 0 && (
+          <div>
+            <dt>ACS elements</dt>
+            <dd>
+              <ul class="tags">
+                {question.acsElements.map((e) => <li class="tag" title={e.description || e.name}>{e.code}</li>)}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {question.flightPhases.length > 0 && (
+          <div>
+            <dt>Flight phase</dt>
+            <dd>{question.flightPhases.map((p) => PHASES[p] ?? p).join(', ')}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Last checked</dt>
+          <dd><time datetime={question.lastChecked}>{formatDate(question.lastChecked)}</time></dd>
+        </div>
+      </dl>
+      <div class="side-art"><CompassArt /></div>
+    </aside>
+  </div>
 </Base>

@@ -1,0 +1,380 @@
+/*
+ * ifrpilot site styles: the "enroute chart" theme.
+ *
+ * Mobile first: the base rules are for small screens, and the media queries
+ * at the end add layout for wider ones (40rem tablet, 64rem desktop).
+ */
+
+/* ---- Tokens ---- */
+
+:root {
+  --ink: #14212e;          /* body text */
+  --ink-soft: #33475a;     /* secondary text */
+  --ink-muted: #4a5d70;    /* codes, labels */
+  --line: #dfe8f0;         /* borders */
+  --wash: #f4f8fb;         /* hero, footer, answer box */
+  --tag: #e8f1f8;          /* ACS code chips */
+  --brand: #3289c9;        /* logo blue: decoration only, 3.9:1 on white */
+  --accent: #1d6fae;       /* buttons, 5.3:1 with white text */
+  --link: #1d5f91;         /* links and codes, 6.9:1 on white */
+  --link-hover: #123f62;
+  --warn-line: #f0d9c4;
+  --warn-wash: #fdf7f1;
+  --warn-ink: #8a4a12;
+
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --page: 70rem;           /* widest content */
+  --prose: 44rem;          /* comfortable line length */
+  --gutter: 1.25rem;
+  --radius: 0.5rem;
+}
+
+/* ---- Base ---- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+img, svg { max-width: 100%; }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.375rem; }
+
+p { margin: 0 0 1rem; }
+
+code, .code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--link);
+  margin: 0 0 0.75rem;
+}
+
+.lead { font-size: 1.125rem; color: var(--ink-soft); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---- Header ---- */
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.logo { display: block; line-height: 0; }
+.logo img { height: 3rem; width: auto; }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.site-nav a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 0;           /* taller tap target on phones */
+}
+.site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--link); text-decoration: underline; }
+
+/* ---- Footer ---- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--wash);
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.site-footer p { margin: 0; }
+.site-footer strong { color: var(--ink); }
+
+/* ---- Buttons ---- */
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.button {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.375rem;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.button:hover { background: var(--link-hover); border-color: var(--link-hover); color: #fff; }
+.button.secondary { background: transparent; color: var(--link); border-color: var(--link); }
+.button.secondary:hover { background: var(--tag); color: var(--link-hover); }
+
+/* ---- Home hero ---- */
+
+.hero { background: var(--wash); border-bottom: 1px solid var(--line); }
+.hero .container {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.hero h1 { font-size: 2.75rem; }
+.hero-art { max-width: 28rem; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+/* ---- Sections ---- */
+
+.section { padding-top: 2.5rem; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.section-head h2 { margin: 0; }
+.section-head a { font-weight: 600; }
+
+/* ACS area cards */
+.card-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+.card:hover { border-color: var(--brand); color: var(--ink); background: var(--wash); }
+.card .code { font-size: 0.8125rem; }
+
+/* Question list */
+.question-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.question-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.question-list a:hover .q { color: var(--link); text-decoration: underline; }
+.question-list .q { font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
+.question-list .cite { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-muted); }
+
+/* ---- Breadcrumb ---- */
+
+.breadcrumb { padding-top: 1.25rem; }
+.breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.breadcrumb li + li::before { content: '›'; margin-right: 0.5rem; }
+/* The last crumb repeats the h1, so phones skip it. */
+.breadcrumb li:last-child:not(:first-child) { display: none; }
+
+/* ---- Page heading ---- */
+
+.page-head { padding-top: 1rem; max-width: var(--prose); }
+.page-head h1 { margin-bottom: 0.75rem; }
+.page-head h1 code { font-size: 0.7em; vertical-align: 0.15em; margin-right: 0.25rem; }
+
+/* ---- Question page ---- */
+
+.question-layout { display: grid; gap: 2rem; padding-top: 1rem; }
+.question-main { min-width: 0; max-width: var(--prose); }
+
+.short-answer {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  background: var(--wash);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.panels { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.panel h2 {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--link);
+  margin-bottom: 0.5rem;
+}
+.panel p { margin: 0; }
+.panel.key p { font-weight: 600; font-size: 1.0625rem; }
+.panel.mistake { border-color: var(--warn-line); background: var(--warn-wash); }
+.panel.mistake h2 { color: var(--warn-ink); }
+
+.sources ul { margin: 0; padding-left: 1.25rem; }
+.sources li + li { margin-top: 0.25rem; }
+
+.facts {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+.facts dt { font-size: 0.8125rem; color: var(--ink-muted); }
+.facts dd { margin: 0.125rem 0 0; font-weight: 600; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.25rem 0 0; padding: 0; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--tag);
+  color: var(--link);
+}
+
+.side-art { display: none; }
+
+/* ---- ACS pages ---- */
+
+.acs-area { padding-top: 2rem; }
+.acs-area h2 code { font-size: 0.7em; margin-right: 0.25rem; }
+.task-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.task-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.task-list .count { color: var(--ink-muted); font-size: 0.875rem; }
+.task-list .no-questions { color: var(--ink-muted); }
+
+/* ---- Tablet: 40rem (640px) and up ---- */
+
+@media (min-width: 40rem) {
+  :root { --gutter: 2rem; }
+
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.25rem; }
+
+  .logo img { height: 3.75rem; }
+  .site-nav { gap: 0.25rem 1.75rem; }
+
+  .hero .container { padding-top: 3rem; padding-bottom: 3rem; }
+  .hero h1 { font-size: 3.5rem; }
+
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+  .question-list a { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+  .question-list .cite { flex-shrink: 0; }
+
+  .breadcrumb li:last-child:not(:first-child) { display: list-item; }
+
+  .panels { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Desktop: 64rem (1024px) and up ---- */
+
+@media (min-width: 64rem) {
+  .logo img { height: 5rem; }
+  .site-header .container { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+  .hero .container {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .hero h1 { font-size: 4rem; }
+  .hero-art { max-width: none; }
+
+  .section { padding-top: 3.5rem; }
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .page-head h1, .question-main h1 { font-size: 3.25rem; }
+
+  .question-layout { grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; }
+  .question-side { position: sticky; top: 1.5rem; align-self: start; }
+  .side-art { display: block; margin-top: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card, .button { transition: background-color 0.15s, border-color 0.15s; }
+}
