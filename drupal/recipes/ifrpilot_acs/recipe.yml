@@ -4,3 +4,4 @@ type: 'Taxonomy'
 install:
   - options
   - taxonomy
+  - views

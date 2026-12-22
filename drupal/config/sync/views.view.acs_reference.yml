@@ -1,0 +1,132 @@
+uuid: f11734de-456d-4064-9aad-9d40511c3ed9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_acs_code
+    - taxonomy.vocabulary.acs
+  module:
+    - taxonomy
+    - user
+id: acs_reference
+label: 'ACS reference'
+module: views
+description: 'Finds ACS terms by code or name, for ACS element fields.'
+tag: ''
+base_table: taxonomy_term_field_data
+base_field: tid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'ACS reference'
+      fields:
+        field_acs_code:
+          id: field_acs_code
+          table: taxonomy_term__field_acs_code
+          field: field_acs_code
+          relationship: none
+          plugin_id: field
+          label: ''
+          type: string
+          settings:
+            link_to_entity: false
+        name:
+          id: name
+          table: taxonomy_term_field_data
+          field: name
+          relationship: none
+          entity_type: taxonomy_term
+          entity_field: name
+          plugin_id: field
+          label: ''
+          type: string
+          settings:
+            link_to_entity: false
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 10
+      exposed_form:
+        type: basic
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+      sorts:
+        field_acs_code_value:
+          id: field_acs_code_value
+          table: taxonomy_term__field_acs_code
+          field: field_acs_code_value
+          relationship: none
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: taxonomy_term_field_data
+          field: status
+          entity_type: taxonomy_term
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+        vid:
+          id: vid
+          table: taxonomy_term_field_data
+          field: vid
+          entity_type: taxonomy_term
+          entity_field: vid
+          plugin_id: bundle
+          value:
+            acs: acs
+      style:
+        type: default
+      row:
+        type: fields
+      query:
+        type: views_query
+      display_extenders: {}
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_acs_code'
+  entity_reference_1:
+    id: entity_reference_1
+    display_title: 'Entity Reference'
+    display_plugin: entity_reference
+    position: 1
+    display_options:
+      style:
+        type: entity_reference
+        options:
+          search_fields:
+            field_acs_code: field_acs_code
+            name: name
+      row:
+        type: entity_reference
+        options:
+          default_field_elements: true
+          inline:
+            field_acs_code: field_acs_code
+            name: name
+          separator: ' '
+          hide_empty: false
+      display_extenders: {}
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - user.permissions
+      tags:
+        - 'config:field.storage.taxonomy_term.field_acs_code'
