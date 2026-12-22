@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getAcsTerms, getQuestions, taskOf, type AcsTerm, type Question } from '../../lib/drupal';
+import { breadcrumbJsonLd, taskJsonLd, taskTitle } from '../../lib/seo';
+
+// One page per ACS task that has questions, at the task's path from Drupal.
+export async function getStaticPaths() {
+  const terms = await getAcsTerms();
+  const questions = await getQuestions();
+  const byTask = new Map<string, { task: AcsTerm; questions: Question[] }>();
+  for (const q of questions) {
+    for (const element of q.acsElements) {
+      const task = taskOf(element, terms);
+      if (!task?.path?.startsWith('/acs/')) continue;
+      const entry = byTask.get(task.id) ?? { task, questions: [] };
+      if (!entry.questions.includes(q)) entry.questions.push(q);
+      byTask.set(task.id, entry);
+    }
+  }
+  return [...byTask.values()].map(({ task, questions }) => ({
+    params: { task: task.path!.replace('/acs/', '') },
+    props: { task, questions, area: task.parentId ? terms.get(task.parentId) : undefined },
+  }));
+}
+
+interface Props {
+  task: AcsTerm;
+  area?: AcsTerm;
+  questions: Question[];
+}
+
+const { task, area, questions } = Astro.props;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'ACS', path: '/acs' },
+  { name: `${task.code} ${task.name}`, path: task.path! },
+];
+const description = `Instrument checkride questions for ACS task ${task.code} ${task.name}, with short answers and citations.`;
+---
+
+<Base title={taskTitle(task)} description={description} jsonLd={[breadcrumbJsonLd(crumbs), taskJsonLd(task, questions)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <h1><code>{task.code}</code> {task.name}</h1>
+  {area && <p class="meta">Area of operation <code>{area.code}</code> {area.name}</p>}
+  <p>Can you answer these?</p>
+  <ul>
+    {questions.map((q) => <li><a href={q.path}>{q.question}</a></li>)}
+  </ul>
+</Base>

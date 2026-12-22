@@ -295,3 +295,10 @@ corepack_enable: true
 #   - exec: drush sql:sanitize
 #   - exec: drush updatedb
 #   - exec: drush cache:rebuild
+
+# Astro preview server (astro/): https://ifrpilot.ddev.site:4321
+web_extra_exposed_ports:
+  - name: astro
+    container_port: 4321
+    http_port: 4320
+    https_port: 4321
