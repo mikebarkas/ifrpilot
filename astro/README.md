@@ -19,6 +19,21 @@ ddev exec -d /var/www/html/astro npm run preview
 
 Then open <https://ifrpilot.ddev.site:4321> (port 4321 is exposed in `.ddev/config.yaml`). Stop it with Ctrl+C. Rebuild to see content changes from Drupal.
 
+## Deploy to Cloudflare Workers
+
+The site is served by Workers as static assets from `dist/` (see `wrangler.jsonc`). Build inside DDEV, then run Wrangler on the host, from this folder, with `npx` (Node on the host; nothing to install in the project):
+
+```sh
+ddev exec -d /var/www/html/astro npm run build
+ddev mutagen sync            # make sure the host has the new dist/
+cd astro
+npx wrangler login           # once: signs in through the browser
+npx wrangler dev             # optional: preview dist/ as Workers serves it, at http://localhost:8787
+npx wrangler deploy
+```
+
+Wrangler keeps the sign-in in your user folder, not in the repo, so no token or account ID is committed. Workers serves `acs.html` at `/acs` and redirects `/acs.html` and `/acs/` to it. Unknown paths get `404.html` with a 404 status.
+
 ## Icons and share image
 
 The favicon, app icons and Open Graph image in `public/` are made by a script, from the icon mark in the script, the chart drawing in `src/components/ChartArt.astro` and the logo:
