@@ -9,4 +9,5 @@ install:
   - link
   - node
   - options
+  - path
   - taxonomy
