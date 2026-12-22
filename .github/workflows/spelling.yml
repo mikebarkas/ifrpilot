@@ -1,0 +1,21 @@
+# Checks spelling with cspell on pull requests into dev.
+# Uses cspell.json and cspell-words.txt, like the editor and a local run.
+name: Spelling
+
+on:
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  cspell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check spelling
+        run: npx --yes cspell@10 lint --no-progress

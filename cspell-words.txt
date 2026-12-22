@@ -1,0 +1,35 @@
+# Project words for cspell (see cspell.json). One word per line; case doesn't matter.
+
+# Aviation
+checkride
+enroute
+KAAF
+METAR
+NTSB
+foreflightmobile
+
+# Invented fix names in the chart drawings
+VCTRS
+
+# Names
+Barkas
+ifrpilot
+mikebarkas
+
+# Tools and libraries
+ddev
+Drush
+evals
+fontfile
+fontsource
+langcode
+Metatag
+Pathauto
+pgvector
+sfnt
+wght
+
+# AI crawlers blocked in robots.txt
+Applebot
+Bytespider
+externalagent
