@@ -1,0 +1,13 @@
+{
+  "name": "IFR Pilot",
+  "short_name": "IFR Pilot",
+  "description": "Instrument checkride questions with cited answers, organized by the Instrument Rating ACS.",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

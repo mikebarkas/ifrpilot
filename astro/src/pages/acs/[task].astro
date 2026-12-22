@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getAcsTerms, getQuestions, taskOf, type AcsTerm, type Question } from '../../lib/drupal';
-import { breadcrumbJsonLd, taskJsonLd, taskTitle } from '../../lib/seo';
+import { breadcrumbJsonLd, mainCitation, taskJsonLd, taskTitle } from '../../lib/seo';
 
 // One page per ACS task that has questions, at the task's path from Drupal.
 export async function getStaticPaths() {
@@ -41,10 +41,21 @@ const description = `Instrument checkride questions for ACS task ${task.code} ${
 
 <Base title={taskTitle(task)} description={description} jsonLd={[breadcrumbJsonLd(crumbs), taskJsonLd(task, questions)]}>
   <Breadcrumb crumbs={crumbs} />
-  <h1><code>{task.code}</code> {task.name}</h1>
-  {area && <p class="meta">Area of operation <code>{area.code}</code> {area.name}</p>}
-  <p>Can you answer these?</p>
-  <ul>
-    {questions.map((q) => <li><a href={q.path}>{q.question}</a></li>)}
-  </ul>
+  <div class="container">
+    <header class="page-head">
+      {area && <p class="eyebrow">{area.code} {area.name}</p>}
+      <h1><code>{task.code}</code> {task.name}</h1>
+      <p class="lead">Can you answer these?</p>
+    </header>
+    <ul class="question-list">
+      {questions.map((q) => (
+        <li>
+          <a href={q.path}>
+            <span class="q">{q.question}</span>
+            {mainCitation(q) && <span class="cite">{mainCitation(q)}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </Base>
