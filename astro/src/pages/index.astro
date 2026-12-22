@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { getQuestions } from '../lib/drupal';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const questions = await getQuestions();
+const title = 'Instrument Checkride Review: Questions and Practice Routes';
+const description = 'Checkride questions for the instrument rating, asked the way an examiner asks them, with short answers that cite 14 CFR and the AIM. Organized by the Instrument Rating ACS.';
+---
+
+<Base title={title} description={description} jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }])]}>
+  <h1>Instrument Checkride Review</h1>
+  <p>{description}</p>
+  <p><a href="/acs">Browse by ACS area and task</a></p>
+
+  <h2>Questions</h2>
+  <ul>
+    {questions.map((q) => <li><a href={q.path}>{q.question}</a></li>)}
+  </ul>
+</Base>

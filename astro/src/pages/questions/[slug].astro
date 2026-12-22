@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { formatDate, getAcsTerms, getQuestions, taskOf, type Question } from '../../lib/drupal';
+import { breadcrumbJsonLd, questionJsonLd, questionTitle, type Crumb } from '../../lib/seo';
+
+// One page per published question, at the question's path from Drupal.
+export async function getStaticPaths() {
+  const questions = await getQuestions();
+  return questions
+    .filter((q) => q.path?.startsWith('/questions/'))
+    .map((question) => ({ params: { slug: question.path.replace('/questions/', '') }, props: { question } }));
+}
+
+interface Props {
+  question: Question;
+}
+
+const { question } = Astro.props;
+const terms = await getAcsTerms();
+
+const PHASES: Record<string, string> = {
+  preflight: 'Preflight', departure: 'Departure', en_route: 'En route', arrival: 'Arrival',
+  approach: 'Approach', missed_approach: 'Missed approach', emergency: 'Emergency',
+};
+
+// Breadcrumb through the task of the first ACS element.
+const task = question.acsElements.map((e) => taskOf(e, terms)).find((t) => t?.path);
+const crumbs: Crumb[] = [{ name: 'Home', path: '/' }, { name: 'ACS', path: '/acs' }];
+if (task?.path) crumbs.push({ name: `${task.code} ${task.name}`, path: task.path });
+crumbs.push({ name: question.question, path: question.path });
+---
+
+<Base title={questionTitle(question)} description={question.shortAnswer} jsonLd={[breadcrumbJsonLd(crumbs), questionJsonLd(question)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <article>
+    <h1>{question.question}</h1>
+    <p class="short-answer">{question.shortAnswer}</p>
+
+    {question.keyRule && (
+      <section>
+        <h2>Key number or rule</h2>
+        <p>{question.keyRule}</p>
+      </section>
+    )}
+
+    {question.commonMistake && (
+      <section>
+        <h2>Common mistake</h2>
+        <p>{question.commonMistake}</p>
+      </section>
+    )}
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        {question.citations.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="meta">
+      <p>
+        ACS: {question.acsElements.map((e, i) => <><code title={e.description || e.name}>{e.code}</code>{i < question.acsElements.length - 1 ? ', ' : ''}</>)}
+        {question.flightPhases.length > 0 && <> · Flight phase: {question.flightPhases.map((p) => PHASES[p] ?? p).join(', ')}</>}
+      </p>
+      <p>Last checked: <time datetime={question.lastChecked}>{formatDate(question.lastChecked)}</time></p>
+    </section>
+  </article>
+</Base>

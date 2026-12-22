@@ -1,0 +1,91 @@
+---
+import { SITE_NAME, SITE_URL } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+}
+
+const { title, description, jsonLd = [] } = Astro.props;
+// Pages are built as files (acs.html), but served and linked without ".html".
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
+const canonical = new URL(path, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <header>
+      <a href="/" class="site-name">{SITE_NAME}</a>
+      <nav aria-label="Main">
+        <a href="/acs">ACS</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p><strong>Study material only, not for flight.</strong> Check the cited regulations and publications for the current official text.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: #1a1a1a;
+  }
+  header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.5rem;
+  }
+  .site-name {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  footer {
+    border-top: 1px solid #ddd;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+  }
+  .breadcrumb ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .breadcrumb li + li::before {
+    content: '›';
+    margin-right: 0.5rem;
+  }
+  .short-answer {
+    font-size: 1.15rem;
+  }
+  .meta {
+    color: #555;
+    font-size: 0.9rem;
+  }
+  code {
+    font-size: 0.95em;
+  }
+</style>
