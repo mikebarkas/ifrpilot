@@ -1,0 +1,18 @@
+---
+// Built as dist/404.html; Workers serves it for unknown paths.
+import Base from '../layouts/Base.astro';
+import CompassArt from '../components/CompassArt.astro';
+---
+
+<Base title="Page Not Found" description="This page does not exist on ifrpilot.net." noindex>
+  <div class="container not-found">
+    <div class="not-found-art"><CompassArt /></div>
+    <p class="eyebrow">Error 404</p>
+    <h1>Off course: page not found</h1>
+    <p class="lead">The page may have moved, or the link may be wrong.</p>
+    <div class="actions">
+      <a class="button" href="/">Home</a>
+      <a class="button secondary" href="/acs">Browse by ACS task</a>
+    </div>
+  </div>
+</Base>

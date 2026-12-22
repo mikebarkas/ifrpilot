@@ -378,3 +378,9 @@ code, .code {
 @media (prefers-reduced-motion: no-preference) {
   .card, .button { transition: background-color 0.15s, border-color 0.15s; }
 }
+
+/* ---- 404 page ---- */
+
+.not-found { padding-top: 2.5rem; max-width: var(--prose); }
+.not-found-art { width: 10rem; margin-bottom: 1rem; }
+.not-found-art svg { display: block; width: 100%; height: auto; }
