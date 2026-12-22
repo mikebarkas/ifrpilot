@@ -1,0 +1,13 @@
+// Cloudflare Workers: serves the Astro build (dist/) as static assets.
+// Build in DDEV first, then run Wrangler from this folder on the host:
+// npx wrangler dev (local preview) or npx wrangler deploy.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "ifrpilot",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

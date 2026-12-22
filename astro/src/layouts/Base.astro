@@ -15,9 +15,11 @@ interface Props {
   jsonLd?: object[];
   /** Open Graph type: "article" for questions, "website" for the rest. */
   ogType?: 'website' | 'article';
+  /** Keep the page out of search results and leave out the canonical link (404 page). */
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd = [], ogType = 'website' } = Astro.props;
+const { title, description, jsonLd = [], ogType = 'website', noindex = false } = Astro.props;
 // Pages are built as files (acs.html), but served and linked without ".html".
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
 const canonical = new URL(path, SITE_URL).href;
@@ -37,7 +39,7 @@ const isCurrent = (href: string) => href !== '/#questions' && (path === href || 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
