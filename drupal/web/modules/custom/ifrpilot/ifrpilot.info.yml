@@ -1,6 +1,6 @@
 name: ifrpilot
 type: module
-description: 'Bundle classes for the ifrpilot content model.'
+description: 'Bundle classes and validation for the ifrpilot content model.'
 package: ifrpilot
 core_version_requirement: ^12
 dependencies:
