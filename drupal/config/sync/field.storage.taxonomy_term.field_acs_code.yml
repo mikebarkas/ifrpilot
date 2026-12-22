@@ -1,0 +1,23 @@
+uuid: 5425e2f5-ac66-4181-8926-75a209a10b12
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+_core:
+  default_config_hash: e-Nzvg87RAdxL0pntOUfzVw-K4DgmYrfibtnjXOpzI4
+id: taxonomy_term.field_acs_code
+field_name: field_acs_code
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 32
+  case_sensitive: false
+  is_ascii: true
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

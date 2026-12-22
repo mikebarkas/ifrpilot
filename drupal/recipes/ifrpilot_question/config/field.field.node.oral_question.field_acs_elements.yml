@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_acs_elements
+    - node.type.oral_question
+    - taxonomy.vocabulary.acs
+id: node.oral_question.field_acs_elements
+field_name: field_acs_elements
+entity_type: node
+bundle: oral_question
+label: 'ACS elements'
+description: 'The ACS knowledge elements this question covers, such as IR.I.B.K2c.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      acs: acs
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,20 @@
+uuid: 1cb13b4e-2f69-4d18-a8fa-47e005f84036
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.practice_route
+_core:
+  default_config_hash: yKScdOAytDjIv5NSpqFySR2NjAbmFTQwgpeii9xOftc
+id: node.practice_route.title
+field_name: title
+entity_type: node
+bundle: practice_route
+label: Route
+description: 'Departure to destination, for example "KLEE to KAAF".'
+required: true
+translatable: true
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

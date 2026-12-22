@@ -1,0 +1,21 @@
+uuid: 88032fdf-2d47-4eca-a3a0-d010eaad5180
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_departure
+    - node.type.practice_route
+_core:
+  default_config_hash: eScAzZk1pJ5vpbcKzQ98DG0FFe3H6n_7v35CVR-WISs
+id: node.practice_route.field_departure
+field_name: field_departure
+entity_type: node
+bundle: practice_route
+label: Departure
+description: 'Airport identifier, 3–4 letters and digits, such as KLEE or X21.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

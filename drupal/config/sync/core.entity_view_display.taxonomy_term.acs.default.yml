@@ -1,0 +1,41 @@
+uuid: 7efc441b-4b83-46e7-b0ca-faff86cfcfe8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.acs.field_acs_code
+    - field.field.taxonomy_term.acs.field_acs_edition
+    - taxonomy.vocabulary.acs
+  module:
+    - options
+    - text
+_core:
+  default_config_hash: ZXAhlEhNGdxNfp1tPJt3j4J-MyBqOQSR4SfZWSYaZ78
+id: taxonomy_term.acs.default
+targetEntityType: taxonomy_term
+bundle: acs
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {}
+    third_party_settings: {}
+    weight: 1
+    region: content
+  field_acs_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {}
+    weight: 0
+    region: content
+  field_acs_edition:
+    type: list_default
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+hidden: {}

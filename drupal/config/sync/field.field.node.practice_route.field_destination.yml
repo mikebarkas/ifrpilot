@@ -1,0 +1,21 @@
+uuid: 54ef651f-a063-4356-b098-b2d1dcb26600
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_destination
+    - node.type.practice_route
+_core:
+  default_config_hash: XKmeR0KAuvum9Rr_EGitpPP38bZPEZ3aaQoASjxln90
+id: node.practice_route.field_destination
+field_name: field_destination
+entity_type: node
+bundle: practice_route
+label: Destination
+description: 'Airport identifier, 3–4 letters and digits, such as KAAF.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

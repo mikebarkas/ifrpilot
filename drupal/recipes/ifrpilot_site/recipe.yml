@@ -1,0 +1,27 @@
+name: 'ifrpilot site'
+description: 'The ifrpilot site: the content model, Pathauto paths for questions, routes and ACS terms, read-only JSON:API, and the admin theme.'
+type: 'Site'
+recipes:
+  - core/recipes/core_recommended_admin_theme
+  - ifrpilot_acs
+  - ifrpilot_question
+  - ifrpilot_route
+install:
+  - jsonapi
+  - navigation
+  - path
+  - pathauto
+  - serialization
+  - token
+  - views
+config:
+  actions:
+    # Keep every word and turn periods into hyphens, so "When do you need an
+    # IFR alternate?" and "IR.I.B" give the paths in CLAUDE.md.
+    pathauto.settings:
+      simpleConfigUpdate:
+        ignore_words: ''
+        punctuation.period: 1
+    jsonapi.settings:
+      simpleConfigUpdate:
+        read_only: true

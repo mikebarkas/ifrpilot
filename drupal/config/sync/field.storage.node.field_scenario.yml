@@ -1,0 +1,21 @@
+uuid: fc3fc577-c0c2-456e-993c-9c20e15028ce
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: mVwf98NtMKcXv7q7w1zqjPR9mQqXPZqr9foVr1cD0iU
+id: node.field_scenario
+field_name: field_scenario
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

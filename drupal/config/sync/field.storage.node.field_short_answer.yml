@@ -1,0 +1,21 @@
+uuid: 76e47343-f9f0-4981-bd21-a2af04ede9dc
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: aDSnlI8IWq3oS6-vI4k171l9SRqYr_CsB_96hIQkXkI
+id: node.field_short_answer
+field_name: field_short_answer
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: 7112b084-d7c4-4697-8ea9-378e27a7d775
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.acs
+  module:
+    - taxonomy
+id: acs
+label: ACS
+type: 'canonical_entities:taxonomy_term'
+pattern: '/acs/[term:field_acs_code]-[term:name]'
+selection_criteria:
+  049c355d-4d73-4edc-8dbc-114295e1d101:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      acs: acs
+selection_logic: and
+weight: 2
+relationships: {}

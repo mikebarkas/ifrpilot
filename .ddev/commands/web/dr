@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+## Description: Run Drupal's dr command (Drush 15) in the drupal/ directory
+## Usage: dr [command] [options]
+## Example: ddev dr system:status
+## Example: ddev dr config:export
+## ProjectTypes: drupal12
+## ExecRaw: true
+
+cd /var/www/html/drupal && vendor/bin/dr --url="${DDEV_PRIMARY_URL}" "$@"

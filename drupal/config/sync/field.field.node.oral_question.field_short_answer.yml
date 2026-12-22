@@ -1,0 +1,21 @@
+uuid: 191f1238-9f1c-4dc3-9d88-ddcff405764c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_short_answer
+    - node.type.oral_question
+_core:
+  default_config_hash: Yf8O7WSrQmlcsOORB9vTNEKv3JXKqAnvELMC0i9ymhQ
+id: node.oral_question.field_short_answer
+field_name: field_short_answer
+entity_type: node
+bundle: oral_question
+label: 'Short answer'
+description: 'The answer first, in 2–4 lines. Also used as the page description.'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string_long

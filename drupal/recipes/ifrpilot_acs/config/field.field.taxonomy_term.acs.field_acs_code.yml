@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_acs_code
+    - taxonomy.vocabulary.acs
+id: taxonomy_term.acs.field_acs_code
+field_name: field_acs_code
+entity_type: taxonomy_term
+bundle: acs
+label: 'ACS code'
+description: 'The code as printed in the ACS: IR.I (area), IR.I.B (task) or IR.I.B.K2c (element).'
+required: true
+translatable: false
+default_value: {}
+default_value_callback: ''
+settings: {}
+field_type: string

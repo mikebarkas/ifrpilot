@@ -1,0 +1,23 @@
+uuid: 0c5f925f-14e3-4351-b9fc-e809313a1385
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 1HnM0czJuBoisZWpPv8VCPpumcI4ppyYuAuXv69skd8
+id: node.field_departure
+field_name: field_departure
+entity_type: node
+type: string
+settings:
+  max_length: 4
+  case_sensitive: false
+  is_ascii: true
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,6 @@
+name: 'ifrpilot ACS'
+description: 'ACS taxonomy for the Instrument Rating – Airplane ACS: areas, tasks and elements, each with its ACS code and edition.'
+type: 'Taxonomy'
+install:
+  - options
+  - taxonomy
