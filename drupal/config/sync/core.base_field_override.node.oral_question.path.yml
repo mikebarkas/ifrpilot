@@ -11,7 +11,7 @@ field_name: path
 entity_type: node
 bundle: oral_question
 label: 'URL alias'
-description: 'Leave "Generate automatic URL alias" ticked to make the URL from the question. To keep a short URL that stays the same when the question changes, untick it and enter /questions/… with about 60 characters or fewer after /questions/.'
+description: 'Leave "Generate automatic URL alias" checked to make the URL from the question. To keep a short URL that stays the same when the question changes, uncheck it and enter /questions/… with about 60 characters or fewer after /questions/.'
 required: false
 translatable: true
 default_value: {}

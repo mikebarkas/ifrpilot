@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en-US",
+  "files": [
+    "**/*.md",
+    ".github/**/*.yml",
+    "astro/**/*.{astro,ts,mjs,css,json,jsonc,txt,webmanifest}",
+    "drupal/recipes/**/*.yml",
+    "drupal/web/modules/custom/**/*.{php,yml}",
+    ".ddev/commands/**"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "astro/dist/**",
+    "astro/.astro/**",
+    "**/.wrangler/**",
+    "**/package-lock.json",
+    "drupal/composer.lock",
+    "drupal/vendor/**",
+    "drupal/web/core/**",
+    "drupal/web/modules/contrib/**",
+    "drupal/config/sync/**"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./cspell-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "project-words"
+  ],
+  "useGitignore": true
+}
