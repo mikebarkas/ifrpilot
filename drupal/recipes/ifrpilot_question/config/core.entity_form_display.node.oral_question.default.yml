@@ -13,6 +13,7 @@ dependencies:
   module:
     - datetime
     - link
+    - path
 id: node.oral_question.default
 targetEntityType: node
 bundle: oral_question
@@ -78,6 +79,12 @@ content:
       rows: 4
       placeholder: ''
     third_party_settings: {}
+  path:
+    type: path
+    weight: 8
+    region: content
+    settings: {}
+    third_party_settings: {}
   status:
     type: boolean_checkbox
     weight: 20
@@ -104,6 +111,5 @@ content:
       placeholder: ''
     third_party_settings: {}
 hidden:
-  path: true
   promote: true
   sticky: true
