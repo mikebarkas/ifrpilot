@@ -848,6 +848,41 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev.php')) {
   include __DIR__ . '/settings.ddev.php';
 }
+
+// Outside DDEV, such as in the container image, settings come from environment
+// variables. Stop when one is missing instead of running half configured.
+if (getenv('IS_DDEV_PROJECT') != 'true') {
+  $env = static function (string $name): string {
+    $value = getenv($name);
+    if ($value === FALSE || $value === '') {
+      throw new \RuntimeException("Set the environment variable $name.");
+    }
+    return $value;
+  };
+
+  $databases['default']['default'] = [
+    'driver' => 'mysql',
+    'host' => $env('DRUPAL_DB_HOST'),
+    'port' => getenv('DRUPAL_DB_PORT') ?: '3306',
+    'database' => $env('DRUPAL_DB_NAME'),
+    'username' => $env('DRUPAL_DB_USER'),
+    'password' => $env('DRUPAL_DB_PASSWORD'),
+  ];
+  $settings['hash_salt'] = $env('DRUPAL_HASH_SALT');
+  $settings['trusted_host_patterns'] = ['^' . preg_quote($env('DRUPAL_HOST')) . '$'];
+
+  // Only the Cloudflare Tunnel connector reaches the container, so the direct
+  // client is always the proxy. Never publish the container's port publicly.
+  // The forwarded protocol makes Drupal build https:// links.
+  if (isset($_SERVER['REMOTE_ADDR'])) {
+    $settings['reverse_proxy'] = TRUE;
+    $settings['reverse_proxy_addresses'] = [$_SERVER['REMOTE_ADDR']];
+    $settings['reverse_proxy_trusted_headers'] = \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_FOR | \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PROTO;
+  }
+
+  unset($env);
+}
+
 /**
  * Load local development override configuration, if available.
  *

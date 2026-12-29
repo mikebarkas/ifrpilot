@@ -1,0 +1,21 @@
+# Installed by Composer during the image build
+vendor
+web/core
+web/modules/contrib
+web/profiles/contrib
+web/themes/contrib
+web/libraries
+
+# Uploads, private files and local settings
+web/sites/*/files
+web/sites/*/private
+private
+web/sites/*/settings.ddev.php
+web/sites/*/settings.local.php
+**/.env*
+**/*.sql
+**/*.sql.gz
+**/.DS_Store
+
+.dockerignore
+Dockerfile

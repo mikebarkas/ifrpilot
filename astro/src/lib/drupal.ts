@@ -2,6 +2,9 @@
 //
 // The Drupal URL comes from DRUPAL_BASE_URL, or inside DDEV from
 // DDEV_PRIMARY_URL. Requests are anonymous, so only published content is read.
+//
+// The live Drupal is behind Cloudflare Access: set CF_ACCESS_CLIENT_ID and
+// CF_ACCESS_CLIENT_SECRET to a service token to get through it.
 
 const BASE_URL = (process.env.DRUPAL_BASE_URL ?? process.env.DDEV_PRIMARY_URL ?? '').replace(/\/$/, '');
 
@@ -37,6 +40,23 @@ export interface Question {
   lastChecked: string;
 }
 
+/**
+ * Request headers, with the Cloudflare Access service token when one is set.
+ */
+function requestHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { Accept: 'application/vnd.api+json' };
+  const id = process.env.CF_ACCESS_CLIENT_ID;
+  const secret = process.env.CF_ACCESS_CLIENT_SECRET;
+  if (Boolean(id) !== Boolean(secret)) {
+    throw new Error('Set both CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET, or neither');
+  }
+  if (id && secret) {
+    headers['CF-Access-Client-Id'] = id;
+    headers['CF-Access-Client-Secret'] = secret;
+  }
+  return headers;
+}
+
 interface JsonApiResource {
   id: string;
   type: string;
@@ -51,10 +71,19 @@ async function fetchAll(path: string): Promise<JsonApiResource[]> {
   if (!BASE_URL) {
     throw new Error('Set DRUPAL_BASE_URL to the Drupal site, such as https://ifrpilot.ddev.site');
   }
+  const headers = requestHeaders();
+  const origin = new URL(BASE_URL).origin;
   const resources: JsonApiResource[] = [];
   let url: string | undefined = `${BASE_URL}${path}`;
   while (url) {
-    const response = await fetch(url, { headers: { Accept: 'application/vnd.api+json' } });
+    // The headers can hold the service token: never send them to another site.
+    if (new URL(url).origin !== origin) {
+      throw new Error(`JSON:API link leaves ${origin}: ${url}`);
+    }
+    const response = await fetch(url, { headers, redirect: 'manual' });
+    if (response.status >= 300 && response.status < 400) {
+      throw new Error(`JSON:API request was redirected: ${response.status} ${url}. Check DRUPAL_BASE_URL and the Cloudflare Access service token.`);
+    }
     if (!response.ok) {
       throw new Error(`JSON:API request failed: ${response.status} ${url}`);
     }
