@@ -11,6 +11,8 @@ ddev exec -d /var/www/html/astro npm run build
 
 The build reads the Drupal site from `DRUPAL_BASE_URL`; inside DDEV it falls back to the project URL (`DDEV_PRIMARY_URL`). Only published content is read. The pages are written to `dist/`.
 
+To build from the live Drupal, which is behind Cloudflare Access, set `DRUPAL_BASE_URL` to its address, and `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` to an Access service token. Keep all three out of the repo. The build stops if Access rejects the token.
+
 ## Preview
 
 ```sh

@@ -28,7 +28,7 @@ The answer service is a separate repo, mikebarkas/aviation-rag: RAG over FAA mat
 
 4. **Site foundation** (#1): Drupal on DDEV, with a recipe that creates the content model (below) and Pathauto patterns; contrib is Pathauto only for now. Content entered on the site, not imported from PDFs.
 5. **Questions:** the ACS terms and the first questions entered, each citing its source with a link to the official text and showing when it was last checked.
-6. **Astro frontend:** static pages for the home page, ACS pages, questions and routes from JSON:API, with the URL, title and JSON-LD patterns below. Deployed to Cloudflare Workers; Drupal behind the tunnel, wherever the live Drupal runs.
+6. **Astro frontend:** static pages for the home page, ACS pages, questions and routes from JSON:API, with the URL, title and JSON-LD patterns below. Deployed to Cloudflare Workers; Drupal behind the tunnel.
 7. **Practice routes, briefing first:** scenario, airports, route string, preset weather, open prompts and ACS elements. First route: central Florida, KLEE to KAAF. Start with the route string; add ForeFlight downloads (`.fpl`, an "Open in ForeFlight" link with the `foreflightmobile://` URL scheme) once export from ForeFlight is tested. Decision points follow as their own content type.
 
 ### AI features (with aviation-rag)
@@ -41,7 +41,7 @@ The answer service is a separate repo, mikebarkas/aviation-rag: RAG over FAA mat
 ### Throughout
 
 - **Security:** prompt injection (including instructions hidden in content), output validation, OWASP Top 10 for LLM Applications. Applies to the chat and quiz from the start.
-- **Deployment:** develop on local DDEV. Where the live Drupal runs is not decided yet; it stays behind the tunnel and Access either way, and the build stays the same.
+- **Deployment:** develop on local DDEV. The live Drupal runs as a container (`drupal/Dockerfile`) on a private Linux server, behind the tunnel and Access; the server setup is in mikebarkas/cloudlab. Once it is live, content is edited only there.
 
 ## Content model
 
@@ -82,9 +82,10 @@ Created by a recipe. The recipe runs once; later field changes go through config
 - Drupal 12 on DDEV; Astro; Cloudflare Workers, Tunnel and Access.
 - Configuration in code (recipes, config export), so the site can be rebuilt.
 - Contrib that supports Drupal 12 (checked 2026-12-17): Pathauto, Token, Metatag, Inline Entity Form. Not yet: JSON:API Extras, Simple XML Sitemap, Schema.org Metatag.
-- Costs close to nothing: no paid services unless asked. Live Drupal hosting may be the one exception; not decided yet.
+- Costs close to nothing: no paid services unless asked.
 - The repo is public. Never commit secrets, `.env` files, database dumps or exported content.
 
 ## Open issues
 
-- #1 Site foundation: Drupal 12 on DDEV with a content model recipe (roadmap step 4).
+- #21 Deploy to Cloudflare Workers on merge into `main` (roadmap step 6). Needs the live Drupal.
+- #25 Production Drupal image and settings (roadmap step 6).

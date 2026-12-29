@@ -17,16 +17,21 @@ ifrpilot
 mikebarkas
 
 # Tools and libraries
+buildx
+cloudlab
 ddev
 Drush
 evals
 fontfile
 fontsource
+hostnames
 langcode
 Metatag
+multiarch
 Pathauto
 pgvector
 sfnt
+updatedb
 wght
 
 # AI crawlers blocked in robots.txt
